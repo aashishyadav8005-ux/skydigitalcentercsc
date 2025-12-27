@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f4;
+            line-height: 1.6;
+        }
+
+        nav {
+            background-color: #004aad;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 20px;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .slider {
+            width: 100%;
+            max-height: 400px;
+            overflow: hidden;
+            position: relative;
+            margin-top: 10px;
+        }
+
+        .slider .slide {
+            width: 100%;
+            display: none;
+        }
+
+        .welcome, .page-section {
+            text-align: center;
+            padding: 50px 20px;
+            background-color: white;
+            margin: 20px auto;
+            max-width: 1000px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        form input, form textarea, form button {
+            width: 80%;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        form button {
+            background-color: #004aad;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        form button:hover {
+            background-color: #002e7d;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">MyLogo</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="slider">
+        <div class="slide" style="display: block;">
+            <img src="https://via.placeholder.com/1200x400/004aad/white?text=Welcome+to+My+Site" alt="Slide 1" style="width: 100%; height: auto;">
+        </div>
+        <div class="slide">
+            <img src="https://via.placeholder.com/1200x400/002e7d/white?text=Explore+More" alt="Slide 2" style="width: 100%; height: auto;">
+        </div>
+        <div class="slide">
+            <img src="https://via.placeholder.com/1200x400/007bff/white?text=Contact+Us" alt="Slide 3" style="width: 100%; height: auto;">
+        </div>
+    </div>
+
+    <section class="welcome" id="home">
+        <h1>Welcome to My Website</h1>
+        <p>This is a sample welcome section. Feel free to customize it!</p>
+    </section>
+
+    <section class="page-section" id="about">
+        <h2>About Us</h2>
+        <p>This is the about section. Add more content here as needed.</p>
+    </section>
+
+    <section class="page-section" id="contact">
+        <h2>Contact Us</h2>
+        <form action="#" method="post">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <script>
+        // Simple slider script
+        let slideIndex = 0;
+        showSlides();
+
+        function showSlides() {
+            let slides = document.querySelectorAll('.slider .slide');
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].style.display = 'none';
+            }
+            slideIndex++;
+            if (slideIndex > slides.length) { slideIndex = 1; }
+            slides[slideIndex - 1].style.display = 'block';
+            setTimeout(showSlides, 3000); // Change slide every 3 seconds
+        }
+    </script>
+</body>
+</html>
